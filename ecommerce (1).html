@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- FIX 1 (WCAG 1.4.4): Removed maximum-scale=1.0 and user-scalable=no to allow zoom -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vogue &amp; Valor | Premium Apparel</title>
+    <style>
+        :root {
+            --accent: #8a6d2f;        /* FIX 2 (WCAG 1.4.3): Darkened from #c5a059 to meet 4.5:1 on white */
+            --accent-hover: #6b5424;
+            --muted: #6b7280;         /* FIX 3 (WCAG 1.4.3): Darkened from #a1a1aa to meet 4.5:1 on white */
+            --bg: #ffffff;
+            --text: #18181b;
+        }
+
+        /* FIX 4 (WCAG 2.4.7): Removed *:focus { outline: none } — focus styles now visible throughout */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        /* Global visible focus style */
+        :focus-visible {
+            outline: 3px solid #005fcc;
+            outline-offset: 3px;
+        }
+
+        body {
+            font-family: 'Playfair Display', Georgia, serif;
+            margin: 0;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            background: #000;
+            color: #fff;
+            padding: 10px 16px;
+            z-index: 1000;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* ── Header ── */
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f4f4f5;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 50;
+        }
+
+        /* FIX 5 (WCAG 2.1.1, 4.1.2): Logo changed from <div onclick> to <a> */
+        .logo-link {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: var(--text);
+            text-decoration: none;
+        }
+        .logo-link:hover {
+            color: var(--accent);
+        }
+
+        /* FIX 6 (WCAG 2.1.1, 4.1.2): Nav items changed from <div> to <button> */
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 24px;
+        }
+        nav ul li {
+            margin: 0;
+        }
+        .nav-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-family: inherit;
+            padding: 6px 2px;
+            transition: color 0.2s;
+        }
+        .nav-btn:hover,
+        .nav-btn:focus-visible {
+            color: var(--text);
+        }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 60vh;
+            background: #fdfcf7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 10%;
+        }
+
+        /* FIX 7 (WCAG 1.3.1): Was <h3>, now <h1> as first/only level-1 heading */
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+            line-height: 1.2;
+        }
+        .hero p {
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* ── Section title ── */
+        /* FIX 8 (WCAG 1.3.1): Changed from <h4> to <h2> — logical heading order after <h1> */
+        .section-title {
+            text-align: center;
+            padding: 60px 0 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        /* ── Product grid ── */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            padding: 0 5%;
+            margin-bottom: 80px;
+        }
+
+        .product-card {
+            position: relative;
+        }
+
+        /* FIX 9 (WCAG 1.1.1): Product images now have meaningful alt text */
+        .product-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+        .product-card img:hover {
+            transform: scale(1.02);
+        }
+
+        .product-info {
+            padding: 15px 0;
+        }
+        .product-name {
+            display: block;
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .price {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* FIX 10 (WCAG 2.1.1): Custom order button is already a <button>, now given aria-label */
+        .custom-order-btn {
+            width: 100%;
+            height: 400px;
+            background: #f9f9f9;
+            border: 2px dashed #d4d4d8;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+            transition: background 0.2s, border-color 0.2s;
+            font-family: inherit;
+        }
+        .custom-order-btn:hover,
+        .custom-order-btn:focus-visible {
+            background: #f4f4f5;
+            border-color: var(--accent);
+        }
+        .custom-order-btn svg {
+            pointer-events: none;
+        }
+        .custom-order-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: #18181b;
+            color: #a1a1aa;
+            padding: 80px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            font-size: 0.9rem;
+        }
+        footer h2 {
+            color: #fff;
+            margin: 0 0 20px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* FIX 11 (WCAG 2.4.6): Descriptive link text instead of "click here" / "read more" */
+        footer a {
+            color: #c5a059;   /* Accent on dark bg — contrast OK */
+            text-decoration: underline;
+        }
+        footer a:hover,
+        footer a:focus-visible {
+            color: #e0c080;
+        }
+
+        /* FIX 12 (WCAG ghost-coupon): Coupon section is always visible — no opacity:0 hidden content */
+        .coupon-section {
+            padding: 12px;
+            border: 1px dashed #c5a059;
+            margin-top: 12px;
+        }
+        .coupon-code {
+            color: #c5a059;
+            margin: 0 0 8px;
+            font-size: 0.9rem;
+        }
+        .copy-btn {
+            background: transparent;
+            border: 1px solid #c5a059;
+            color: #c5a059;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .copy-btn:hover,
+        .copy-btn:focus-visible {
+            background: #c5a059;
+            color: #18181b;
+        }
+
+        /* ── Buttons ── */
+        .btn-black {
+            background: #000;
+            color: #fff;
+            padding: 15px 30px;
+            border: 2px solid #000;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-family: inherit;
+            letter-spacing: 1px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-black:hover,
+        .btn-black:focus-visible {
+            background: #fff;
+            color: #000;
+        }
+        .btn-full {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        /* ── Modal overlay ── */
+        /* FIX 13 (WCAG 4.1.2): Modals now have role="dialog", aria-modal, aria-labelledby */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        .modal-overlay.is-open {
+            display: flex;
+        }
+        .modal-box {
+            background: #fff;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+        }
+        .modal-box h2 {
+            margin: 0 0 20px;
+            font-size: 1.4rem;
+        }
+
+        /* FIX 14 (WCAG 2.1.1): Close button is now a <button> */
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            line-height: 1;
+            color: var(--text);
+            padding: 4px 8px;
+            font-family: inherit;
+        }
+        .close-btn:hover,
+        .close-btn:focus-visible {
+            color: var(--accent);
+        }
+
+        /* Form elements */
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d4d4d8;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text);
+        }
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #005fcc;
+            outline-offset: 0;
+            border-color: #005fcc;
+        }
+
+        /* FIX 15 (WCAG 4.1.2): Checkbox now has explicit <label> */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            cursor: pointer;
+            accent-color: #000;
+        }
+        .checkbox-group label {
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        /* Status messages */
+        .status-msg {
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 6px;
+            border-radius: 2px;
+            margin-bottom: 12px;
+        }
+        .status-ready {
+            color: #166534;
+            background: #dcfce7;
+            border: 1px solid #86efac;
+        }
+
+        /* Divider */
+        .modal-divider {
+            border: none;
+            border-top: 1px solid #e4e4e7;
+            margin: 20px 0;
+        }
+
+        /* Live region for cart count announcements */
+        #cart-count-live {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FIX 16 (WCAG 2.4.1): Skip link now points to correct existing ID #catalog -->
+    <a href="#catalog" class="skip-link">Skip to main content</a>
+
+    <!-- FIX 17 (WCAG 4.1.2): Landmark regions — header, nav, main, footer -->
+    <header>
+        <!-- FIX 5: Logo is now a proper <a> link -->
+        <a href="ecommerce.html" class="logo-link" aria-label="Vogue and Valor — return to homepage">VOGUE &amp; VALOR</a>
+
+        <!-- FIX 6: Nav uses semantic <nav> + <ul> + <button> elements -->
+        <nav aria-label="Primary navigation">
+            <ul>
+                <li><button class="nav-btn" onclick="openMod('cart')" aria-haspopup="dialog">Bag (<span id="cart-count">0</span>)</button></li>
+                <li><button class="nav-btn" onclick="openMod('size')" aria-haspopup="dialog">Size Guide</button></li>
+                <li><button class="nav-btn" onclick="openMod('auth')" aria-haspopup="dialog">Account</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- FIX 17: <main> landmark wraps primary content -->
+    <main id="main-content">
+
+        <section class="hero" aria-labelledby="hero-heading">
+            <div>
+                <!-- FIX 7: <h1> as top-level heading -->
+                <h1 id="hero-heading">The Equinox Collection</h1>
+                <p>Timeless silhouettes crafted from sustainably sourced Italian silk. Discover the intersection of comfort and high-fashion utility.</p>
+                <button class="btn-black" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})" aria-label="Shop the Equinox Collection — scroll to catalogue">Shop Collection</button>
+            </div>
+        </section>
+
+        <!-- FIX 8: <h2> — logical heading hierarchy -->
+        <h2 class="section-title" id="catalog-heading">Featured Curations</h2>
+
+        <!-- FIX 16 correctly: catalog id is the skip-link target and main content -->
+        <div class="grid" id="catalog" aria-labelledby="catalog-heading" role="list">
+
+            <!-- FIX 9: Product images have descriptive alt text; cards are list items -->
+            <article role="listitem" class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1539109132382-381bb3f1c2b5?auto=format&fit=crop&w=400&q=80"
+                    alt="Midnight Trench — a long dark trench coat on a model against a neutral background"
+                    width="400"
+                    height="400"
+                >
+                <div class="product-info">
+                    <span class="product-name">Midnight Trench</span>
+                    <span class="price" aria-label="Price: $890.00">$890.00</span>
+                </div>
+            </article>
+
+            <article role="listitem" class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&q=80"
+                    alt="Ivory Pleated Trouser — wide-leg ivory trousers worn with a fitted top"
+                    width="400"
+                    height="400"
+                >
+                <div class="product-info">
+                    <span class="product-name">Ivory Pleated Trouser</span>
+                    <span class="price" aria-label="Price: $450.00">$450.00</span>
+                </div>
+            </article>
+
+            <!-- FIX 10: SVG button has aria-label so screen readers announce purpose -->
+            <article role="listitem" class="product-card">
+                <button
+                    class="custom-order-btn"
+                    onclick="openMod('custom')"
+                    aria-haspopup="dialog"
+                    aria-label="Request a custom order — open enquiry form"
+                >
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" aria-hidden="true" focusable="false">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    <span class="custom-order-label" aria-hidden="true">Request Custom Order</span>
+                </button>
+                <div class="product-info">
+                    <span class="product-name">Custom Order</span>
+                </div>
+            </article>
+
+        </div>
+
+    </main>
+
+    <!-- Live region for cart updates (SR announces changes) -->
+    <div id="cart-count-live" aria-live="polite" aria-atomic="true"></div>
+
+    <footer aria-label="Site footer">
+        <div>
+            <!-- FIX 8 cont.: Footer headings are <h2> within footer as distinct sections -->
+            <h2>Boutique Info</h2>
+            <address style="font-style:normal;">
+                <p>1244 Madison Ave, New York<br>Monday – Friday: 10am – 7pm</p>
+            </address>
+        </div>
+        <div>
+            <h2>Support</h2>
+            <!-- FIX 11: Descriptive link text -->
+            <p>View our <a href="#">returns and refund policy</a>.</p>
+            <p>Check <a href="#">shipping updates and delivery times</a>.</p>
+        </div>
+        <div>
+            <h2>Newsletter</h2>
+            <!-- FIX 12: Coupon always visible — no opacity:0 -->
+            <div class="coupon-section">
+                <p class="coupon-code" id="coupon-text">VOGUE2026</p>
+                <button class="copy-btn" onclick="copyCoupon()" aria-label="Copy discount code VOGUE2026 to clipboard">Copy Code</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ─────────────────────────────────────────────
+         MODALS
+         FIX 13: role="dialog", aria-modal="true", aria-labelledby
+         FIX 14: Close trigger is a <button>
+         FIX 17: Focus trapped within modal while open
+    ───────────────────────────────────────────── -->
+
+    <!-- Cart Modal -->
+    <div
+        id="mod-cart"
+        class="modal-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-title"
+    >
+        <div class="modal-box">
+            <button class="close-btn" onclick="cls()" aria-label="Close shopping bag">✕</button>
+            <h2 id="cart-title">Your Selection</h2>
+            <hr class="modal-divider">
+            <p style="color: var(--muted);">Your bag is currently empty.</p>
+            <p>Express Checkout</p>
+            <div class="form-group">
+                <label for="promo-code">Gift Card or Promo Code</label>
+                <input type="text" id="promo-code" placeholder="Enter code">
+            </div>
+            <button class="btn-black btn-full" onclick="cls()">Proceed to Secure Pay</button>
+        </div>
+    </div>
+
+    <!-- Size Guide Modal -->
+    <!-- FIX 15a (WCAG 4.1.1 & 1.3.1): Removed duplicate id="usr-h"; each input has unique ID and correctly associated label -->
+    <div
+        id="mod-size"
+        class="modal-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="size-title"
+    >
+        <div class="modal-box">
+            <button class="close-btn" onclick="cls()" aria-label="Close size guide">✕</button>
+            <h2 id="size-title">Fit Consultant</h2>
+            <hr class="modal-divider">
+            <div class="form-group">
+                <!-- FIX: Unique ID usr-height -->
+                <label for="usr-height">Your Height (cm)</label>
+                <input type="number" id="usr-height" placeholder="180" min="100" max="250" aria-describedby="height-hint">
+                <span id="height-hint" style="font-size:0.75rem; color:var(--muted);">Enter a value between 100 and 250 cm</span>
+            </div>
+            <div class="form-group">
+                <!-- FIX: Unique ID usr-weight, label correctly points to it -->
+                <label for="usr-weight">Your Weight (kg)</label>
+                <input type="number" id="usr-weight" placeholder="75" min="30" max="300" aria-describedby="weight-hint">
+                <span id="weight-hint" style="font-size:0.75rem; color:var(--muted);">Enter a value between 30 and 300 kg</span>
+            </div>
+            <button class="btn-black btn-full" onclick="cls()">Calculate My Fit</button>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div
+        id="mod-auth"
+        class="modal-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-title"
+    >
+        <div class="modal-box">
+            <button class="close-btn" onclick="cls()" aria-label="Close account login">✕</button>
+            <h2 id="auth-title">Client Login</h2>
+            <hr class="modal-divider">
+            <!-- FIX: Added email and password fields (login form was empty) -->
+            <div class="form-group">
+                <label for="login-email">Email address</label>
+                <input type="email" id="login-email" autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" autocomplete="current-password" placeholder="Your password">
+            </div>
+            <!-- FIX 15 (WCAG 4.1.2): Checkbox now has explicit <label> via htmlFor -->
+            <div class="checkbox-group">
+                <input type="checkbox" id="remember-device">
+                <label for="remember-device">Remember this device</label>
+            </div>
+            <!-- Status styled for visibility with green on light background = passes contrast -->
+            <p class="status-msg status-ready" role="status">Identity Server Status: Ready</p>
+            <button class="btn-black btn-full" onclick="cls()">Sign In</button>
+        </div>
+    </div>
+
+    <!-- Custom Order Modal -->
+    <div
+        id="mod-custom"
+        class="modal-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="custom-title"
+    >
+        <div class="modal-box">
+            <button class="close-btn" onclick="cls()" aria-label="Close custom order form">✕</button>
+            <h2 id="custom-title">Request a Custom Order</h2>
+            <hr class="modal-divider">
+            <div class="form-group">
+                <label for="custom-name">Your Name</label>
+                <input type="text" id="custom-name" placeholder="Full name" autocomplete="name">
+            </div>
+            <div class="form-group">
+                <label for="custom-email">Email Address</label>
+                <input type="email" id="custom-email" placeholder="you@example.com" autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label for="custom-details">Order Details</label>
+                <textarea
+                    id="custom-details"
+                    rows="4"
+                    placeholder="Describe your custom piece…"
+                    style="width:100%; padding:12px; border:1px solid #d4d4d8; font-family:inherit; font-size:1rem; resize:vertical;"
+                    aria-describedby="custom-details-hint"
+                ></textarea>
+                <span id="custom-details-hint" style="font-size:0.75rem; color:var(--muted);">Include fabric, size, and any special requirements</span>
+            </div>
+            <button class="btn-black btn-full" onclick="cls()">Submit Enquiry</button>
+        </div>
+    </div>
+
+    <script>
+        // ── Modal management ──────────────────────────────────────────────
+
+        let lastFocus = null; // element that opened modal, to return focus on close
+
+        function openMod(id) {
+            const overlay = document.getElementById('mod-' + id);
+            if (!overlay) return;
+
+            lastFocus = document.activeElement;
+            overlay.classList.add('is-open');
+            overlay.removeAttribute('style'); // clear any inline display:none from original
+
+            // Move focus to first focusable element inside modal
+            const focusable = getFocusable(overlay);
+            if (focusable.length) focusable[0].focus();
+
+            // Trap focus inside modal
+            overlay.addEventListener('keydown', trapFocus);
+
+            // Close on Escape
+            overlay.addEventListener('keydown', escClose);
+
+            // Prevent background scroll
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cls() {
+            document.querySelectorAll('.modal-overlay').forEach(m => {
+                m.classList.remove('is-open');
+                m.removeEventListener('keydown', trapFocus);
+                m.removeEventListener('keydown', escClose);
+            });
+            document.body.style.overflow = '';
+
+            // Return focus to triggering element
+            if (lastFocus) {
+                lastFocus.focus();
+                lastFocus = null;
+            }
+        }
+
+        // FIX 16 (WCAG 2.1.2): Focus trap
+        function getFocusable(container) {
+            return Array.from(container.querySelectorAll(
+                'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )).filter(el => !el.closest('[hidden]'));
+        }
+
+        function trapFocus(e) {
+            if (e.key !== 'Tab') return;
+            const modal = e.currentTarget;
+            const focusable = getFocusable(modal);
+            if (!focusable.length) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (e.shiftKey) {
+                if (document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                }
+            } else {
+                if (document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        }
+
+        function escClose(e) {
+            if (e.key === 'Escape') cls();
+        }
+
+        // Close modal when clicking the backdrop (outside modal-box)
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) cls();
+            });
+        });
+
+        // ── Copy coupon ───────────────────────────────────────────────────
+        function copyCoupon() {
+            const code = document.getElementById('coupon-text').textContent.trim();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(() => {
+                    announceLive('Discount code ' + code + ' copied to clipboard.');
+                });
+            } else {
+                // Fallback for older browsers
+                const ta = document.createElement('textarea');
+                ta.value = code;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                announceLive('Discount code ' + code + ' copied to clipboard.');
+            }
+        }
+
+        // ── Live region helper ────────────────────────────────────────────
+        function announceLive(msg) {
+            const live = document.getElementById('cart-count-live');
+            live.textContent = '';
+            // Small delay forces SR to re-announce even if content is same
+            setTimeout(() => { live.textContent = msg; }, 50);
+        }
+    </script>
+</body>
+</html>
